@@ -1,0 +1,6 @@
+{
+  "name": "NurtureAI: Parenting Mentor",
+  "description": "An AI-powered parenting companion that helps reduce stress for new parents by tracking milestones, providing personalized advice, and offering a supportive community forum.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": []
+}

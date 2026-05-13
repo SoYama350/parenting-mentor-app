@@ -1,0 +1,78 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // Helper for size checks
+    function isValidString(val, min, max) {
+      return val is string && val.size() >= min && val.size() <= max;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && 
+        request.resource.data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+        request.resource.data.uid == request.auth.uid;
+      allow update: if isOwner(userId) && 
+        request.resource.data.uid == resource.data.uid;
+    }
+
+    match /children/{childId} {
+      allow read: if isSignedIn() && resource.data.parentId == request.auth.uid;
+      allow create: if isSignedIn() && 
+        request.resource.data.parentId == request.auth.uid &&
+        isValidId(childId);
+      allow update: if isSignedIn() && 
+        resource.data.parentId == request.auth.uid &&
+        request.resource.data.parentId == resource.data.parentId;
+      allow delete: if isSignedIn() && resource.data.parentId == request.auth.uid;
+    }
+
+    match /activities/{activityId} {
+      allow read: if isSignedIn() && resource.data.parentId == request.auth.uid;
+      allow create: if isSignedIn() && 
+        request.resource.data.parentId == request.auth.uid &&
+        isValidId(activityId);
+      allow delete: if isSignedIn() && resource.data.parentId == request.auth.uid;
+    }
+
+    match /milestones/{milestoneId} {
+      allow read: if isSignedIn() && resource.data.parentId == request.auth.uid;
+      allow create: if isSignedIn() && 
+        request.resource.data.parentId == request.auth.uid &&
+        isValidId(milestoneId);
+      allow update, delete: if isSignedIn() && resource.data.parentId == request.auth.uid;
+    }
+
+    match /advice/{adviceId} {
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /forum_posts/{postId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && 
+        request.resource.data.authorId == request.auth.uid &&
+        isValidString(request.resource.data.title, 5, 200);
+      allow update: if isSignedIn() && 
+        resource.data.authorId == request.auth.uid &&
+        request.resource.data.authorId == resource.data.authorId;
+      allow delete: if isSignedIn() && resource.data.authorId == request.auth.uid;
+    }
+  }
+}

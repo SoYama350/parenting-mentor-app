@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer components {
+  .markdown-content h2 {
+    @apply text-lg font-bold text-gray-900 mt-6 mb-2 flex items-center gap-2;
+  }
+  .markdown-content h3 {
+    @apply text-base font-bold text-gray-800 mt-4 mb-2;
+  }
+  .markdown-content p {
+    @apply text-gray-600 leading-relaxed mb-4;
+  }
+  .markdown-content ul {
+    @apply list-disc pl-5 mb-4 space-y-2;
+  }
+  .markdown-content li {
+    @apply text-gray-600;
+  }
+  .markdown-content strong {
+    @apply text-orange-600 font-bold;
+  }
+  .markdown-content blockquote {
+    @apply border-l-4 border-orange-200 pl-4 italic text-gray-500 my-4;
+  }
+}

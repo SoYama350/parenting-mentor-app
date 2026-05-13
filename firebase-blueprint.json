@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Information about the parent user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Child": {
+      "title": "Child",
+      "description": "Profile of the baby/child",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "parentId": { "type": "string" },
+        "name": { "type": "string" },
+        "birthDate": { "type": "string", "format": "date" },
+        "gender": { "type": "string", "enum": ["boy", "girl", "other"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "parentId", "name", "birthDate"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Daily activity log (sleep, feeding, etc)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "type": { "type": "string", "enum": ["sleep", "feeding", "mood", "milestone", "other"] },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "childId", "parentId", "type", "description", "timestamp"]
+    },
+    "Milestone": {
+      "title": "Milestone",
+      "description": "Developmental milestone",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "childId": { "type": "string" },
+        "parentId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "achieved": { "type": "boolean" },
+        "achievedDate": { "type": "string", "format": "date-time" },
+        "order": { "type": "integer" },
+        "isCustom": { "type": "boolean" }
+      },
+      "required": ["id", "childId", "parentId", "title", "achieved"]
+    },
+    "Advice": {
+      "title": "Advice",
+      "description": "AI-generated parenting advice",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "childId": { "type": "string" },
+        "userId": { "type": "string" },
+        "query": { "type": "string" },
+        "response": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["daily", "problem"] }
+      },
+      "required": ["id", "childId", "userId", "query", "response", "timestamp"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Community forum post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["id", "authorId", "title", "content", "timestamp"]
+    }
+  },
+  "firestore": {
+    "users/{uid}": {
+      "schema": "User",
+      "description": "Personalized settings and info for the parent"
+    },
+    "children/{childId}": {
+      "schema": "Child",
+      "description": "Child profiles managed by parents"
+    },
+    "activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Logs of child activity"
+    },
+    "milestones/{milestoneId}": {
+      "schema": "Milestone",
+      "description": "Developmental milestones"
+    },
+    "advice/{adviceId}": {
+      "schema": "Advice",
+      "description": "Stored AI-parenting logs"
+    },
+    "forum_posts/{postId}": {
+      "schema": "ForumPost",
+      "description": "Public community forum posts"
+    }
+  }
+}
