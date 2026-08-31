@@ -18,6 +18,15 @@ Five tabs,one flow: *record how your kid is doing, get pressure-free guidance, c
 
 
 
+## 📸 Screenshot
+
+| |
+|---|
+| **Landing — Google sign-in** (renders fine even without Firebase env vars;it just sits at the SSO door until you configure them) |
+| <img src="docs/screenshots/landing-auth.png" width="720" alt="NurtureAI landing with Google sign-in"> |
+
+*The dashboard/Mentor/Forum tabs need real Firebase + Gemini credentials — screenshots will be added after Vercel deploy.*
+
 ## Tech stack
 
 | Layer | Choice |
